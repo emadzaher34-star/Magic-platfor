@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اللعبة السحرية - Magic Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="hud">
+            <div class="health">
+                <span>الصحة:</span>
+                <div class="health-bar">
+                    <div id="healthFill" class="health-fill"></div>
+                </div>
+                <span id="healthText">100/100</span>
+            </div>
+            <div class="ammo">
+                <span>الذخيرة:</span>
+                <span id="ammoText">30</span>
+            </div>
+            <div class="score">
+                <span>النقاط:</span>
+                <span id="scoreText">0</span>
+            </div>
+            <div class="level">
+                <span>المستوى:</span>
+                <span id="levelText">1</span>
+            </div>
+        </div>
+        <div id="gameOverScreen" class="game-over-screen hidden">
+            <div class="game-over-content">
+                <h1>انتهت اللعبة!</h1>
+                <p id="gameOverMessage"></p>
+                <p>النقاط النهائية: <span id="finalScore">0</span></p>
+                <button onclick="location.reload()">إعادة تشغيل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الأصوات -->
+    <audio id="gunSound" preload="auto">
+        <source src="sounds/gun-shot.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hitSound" preload="auto">
+        <source src="sounds/hit.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="jumpSound" preload="auto">
+        <source src="sounds/jump.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="enemyDeathSound" preload="auto">
+        <source src="sounds/enemy-death.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameMusic" loop preload="auto">
+        <source src="sounds/background-music.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="powerUpSound" preload="auto">
+        <source src="sounds/powerup.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
